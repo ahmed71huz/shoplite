@@ -29,9 +29,11 @@ export default function Home() {
   return (
     <>
       <h1>Home</h1>
+      <div className="grid">
       {products.map((p) => (
         <ProductCard key={p.id} product={p} />
       ))}
+      </div>
     </>
   );
 }
