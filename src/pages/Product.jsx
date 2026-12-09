@@ -9,10 +9,10 @@ function Product(){
         async function load(){
             try {
             const res = await fetch("https://dummyjson.com/products/" + id)
+            if(!res.ok){
+                throw new Error("could not fetch ")
+            }
             const data = await res.json()
-                if(!res.ok){
-                    throw new Error("could not fetch ")
-                }
                 setProduct(data)
 
             }catch(error){

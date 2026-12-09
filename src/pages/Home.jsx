@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { Link } from "react-router-dom";
+import ProductCard from "../components/ProductCard"
 
 export default function Home() {
   const [products, setProducts] = useState([]);
@@ -23,22 +23,15 @@ export default function Home() {
   if (loading === true) {
     return <p>Loading....</p>;
   }
-  if(error === true){
-    return <p>Coud not load the products</p>
+  if (error === true) {
+    return <p>Coud not load the products</p>;
   }
   return (
     <>
       <h1>Home</h1>
-      <div>
-        {products.map((p) =>(
-            <div key={p.id}>
-                <img src={p.thumbnail} alt={p.title}></img>
-                <Link to={"/product/" + p.id}><h3>{p.title}</h3></Link>
-                <p>{p.price}</p>
-            </div>
-            
-        ))}
-      </div>
+      {products.map((p) => (
+        <ProductCard key={p.id} product={p} />
+      ))}
     </>
   );
 }
