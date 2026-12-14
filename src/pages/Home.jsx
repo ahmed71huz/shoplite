@@ -20,7 +20,7 @@ export default function Home() {
     }
     load();
   }, []);
-  if (loading === true) {
+  if (loading) {
     return <p>Loading....</p>;
   }
   if (error === true) {

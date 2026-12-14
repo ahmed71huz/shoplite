@@ -1,6 +1,9 @@
 import{ useParams, Link } from "react-router-dom"
 import { useEffect, useState } from "react";
+import { useCart } from "../CartContext";
+
 function Product(){
+    const { addToCart } = useCart();
     const [product, setProduct] = useState(null);
     const [error, setError] = useState(false)
     const { id } = useParams();
@@ -15,7 +18,7 @@ function Product(){
             const data = await res.json()
                 setProduct(data)
 
-            }catch(error){
+            }catch(err){
                 setError(true)
             }
         }
@@ -30,6 +33,7 @@ function Product(){
     <img src={product.thumbnail} alt={product.title}  />
     <h4>{product.price} $</h4>
     <p >{product.description} </p>
+    <button onClick={() => addToCart(product)}>Add to cart</button>
     </>
 }
 export default Product
