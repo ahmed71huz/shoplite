@@ -36,12 +36,14 @@ export function CartProvider({ children }) {
     }
   }
   function changeQty(id, amount) {
-  setCart(
-    cart
-      .map((item) => (item.id === id ? { ...item, qty: item.qty + amount } : item))
-      .filter((item) => item.qty > 0),
-  );
-}
+    setCart(
+      cart
+        .map((item) =>
+          item.id === id ? { ...item, qty: item.qty + amount } : item,
+        )
+        .filter((item) => item.qty > 0),
+    );
+  }
   function removeFromCart(id) {
     setCart(cart.filter((item) => item.id !== id));
   }
