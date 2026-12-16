@@ -1,18 +1,33 @@
-import { useCart} from "../CartContext"
+import { Link } from "react-router-dom";
+import { useCart } from "../CartContext";
 
-export default function Cart(){
-    const { cart, total } = useCart()
+export default function Cart() {
+  const { cart, total, changeQty, removeFromCart } = useCart();
 
-    return(
-        <>
-        <h1>Cart</h1>
-        {cart.map((item) => (
-            <div key={item.id} >
-                <img src={item.thumbnail} alt={item.title} />
-                <p>{item.title}{item.qty}</p>
-            </div>
-        ))}
-        <p>Total: ${total.toFixed(2)}</p>
+  if (cart.length === 0) {
+    return (
+      <>
+        <p>Your cart is empty</p>
+        <Link to="/">GO shopping</Link>
+      </>
+    );
+  }
+  return (
+    <>
+      <h1>Cart</h1>
+      {cart.map((item) => (
+        <div key={item.id}>
+          <img src={item.thumbnail} alt={item.title} />
+          <p>
+            {item.title} - {item.qty}
+          </p>
+          <p>${(item.price * item.qty).toFixed(2)}</p>
+          <button onClick={() => changeQty(item.id, 1)}>+</button>
+          <button onClick={() => changeQty(item.id, -1)}>-</button>
+          <button onClick={() => removeFromCart(item.id)}>❌</button>
+        </div>
+      ))}
+      <p>Total: ${total.toFixed(2)}</p>
     </>
-    )
-};
+  );
+}
