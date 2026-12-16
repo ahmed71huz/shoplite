@@ -2,7 +2,7 @@
 
 A small online store built with React. Browse products, open a product page and keep a shopping cart.
 
-**Live demo:** https://shop-lite-gamma.vercel.app
+**Live demo:** https://shoplite-eosin.vercel.app
 
 ![ShopLite screenshot](screenshot.png)
 
