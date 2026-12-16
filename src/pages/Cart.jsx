@@ -16,8 +16,8 @@ export default function Cart() {
     <>
       <h1>Cart</h1>
       {cart.map((item) => (
-        <div key={item.id}>
-          <img src={item.thumbnail} alt={item.title} />
+        <div key={item.id} className="cart-row">
+          <img src={item.thumbnail} alt={item.title} width="110" />
           <p>
             {item.title} - {item.qty}
           </p>
@@ -27,7 +27,7 @@ export default function Cart() {
           <button onClick={() => removeFromCart(item.id)}>❌</button>
         </div>
       ))}
-      <p>Total: ${total.toFixed(2)}</p>
+      <p className="total">Total: ${total.toFixed(2)}</p>
     </>
   );
 }

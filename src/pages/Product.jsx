@@ -28,7 +28,7 @@ function Product() {
   if (!product) return <p>Loading ...</p>;
 
   return (
-    <>
+    <div className="product">
       <Link to="/">Back</Link>
       <h1>{product.title}</h1>
       <img src={product.thumbnail} 
@@ -36,7 +36,7 @@ function Product() {
       <h4>{product.price} $</h4>
       <p>{product.description} </p>
       <button onClick={() => addToCart(product)}>Add to cart</button>
-    </>
+    </div>
   );
 }
 export default Product;
